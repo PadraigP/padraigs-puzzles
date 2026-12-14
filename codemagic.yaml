@@ -33,7 +33,7 @@ workflows:
       - name: Compile simulator app
         script: |
           set -e
-          xcodebuild -project PadraigsPuzzles.xcodeproj -scheme PadraigsPuzzles -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedData build CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -project PadraigsPuzzles.xcodeproj -scheme PadraigsPuzzles -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
           ditto -c -k --keepParent build/Build/Products/Debug-iphonesimulator/PadraigsPuzzles.app PadraigsPuzzles-simulator.zip
     artifacts:
       - PadraigsPuzzles-simulator.zip
