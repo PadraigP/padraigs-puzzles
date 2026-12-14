@@ -1,0 +1,39 @@
+workflows:
+  ios-preview:
+    name: Padraigs Puzzles - unsigned iOS simulator
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    scripts:
+      - name: Generate iOS project
+        script: |
+          set -e
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          mkdir -p Preview
+          cp index.html Preview/index.html
+          cp GameApp.swift Preview/GameApp.swift
+          cat > project.yml <<'YAML'
+          name: PadraigsPuzzles
+          targets:
+            PadraigsPuzzles:
+              type: application
+              platform: iOS
+              deploymentTarget: '16.0'
+              sources: [Preview]
+              settings:
+                base:
+                  PRODUCT_BUNDLE_IDENTIFIER: com.padraigp.puzzles
+                  GENERATE_INFOPLIST_FILE: YES
+                  INFOPLIST_KEY_CFBundleDisplayName: Padraig’s Puzzles
+                  INFOPLIST_KEY_UILaunchScreen_Generation: YES
+                  TARGETED_DEVICE_FAMILY: '1'
+                  SWIFT_VERSION: '5.0'
+          YAML
+          xcodegen generate
+      - name: Compile simulator app
+        script: |
+          set -e
+          xcodebuild -project PadraigsPuzzles.xcodeproj -scheme PadraigsPuzzles -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedData build CODE_SIGNING_ALLOWED=NO build
+          ditto -c -k --keepParent build/Build/Products/Debug-iphonesimulator/PadraigsPuzzles.app PadraigsPuzzles-simulator.zip
+    artifacts:
+      - PadraigsPuzzles-simulator.zip
