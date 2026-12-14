@@ -11,6 +11,9 @@ workflows:
           brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
           mkdir -p Preview
           cp index.html Preview/index.html
+          cp startup.js Preview/startup.js
+          cp StartupScreen.png Preview/StartupScreen.png
+
           cp GameApp.swift Preview/GameApp.swift
           mkdir -p Preview/Assets.xcassets/AppIcon.appiconset
           cp AppIcon.png Preview/Assets.xcassets/AppIcon.appiconset/AppIcon.png
